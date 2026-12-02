@@ -16,33 +16,8 @@ IMG = os.path.join(BASE_DIR, "imagenes")
 DOC = os.path.join(BASE_DIR, "documentos")
 
 TITULO_APP = "Inteligencia Artificial"
-COLOR_PRIMARIO = "#7a1f1f"
-COLOR_ACENTO = "#d4af37"
 
-st.set_page_config(page_title=TITULO_APP, page_icon="🧠", layout="wide", initial_sidebar_state="collapsed")
-
-st.markdown(
-    f"""
-    <style>
-    .block-container {{padding-top: 3.5rem; max-width: 1100px;}}
-    .encabezado {{background: {COLOR_PRIMARIO}; color: #fff; font-size: 1.4rem;
-                 font-weight: 700; padding: 12px 18px; border-radius: 10px;
-                 margin-bottom: 18px;}}
-    .texto {{text-align: justify; font-size: 1.05rem; line-height: 1.6;}}
-    .tarjeta {{background: #1f2937; border-radius: 12px; padding: 16px 20px;
-              margin-bottom: 12px;}}
-    .tarjeta h4 {{margin: 0 0 6px 0;}}
-    .tarjeta a {{color: {COLOR_ACENTO};}}
-    .portada {{text-align: center; font-size: 2.8rem; font-weight: 800;
-              margin-top: 3rem;}}
-    .doc p {{text-align: justify; white-space: pre-wrap; margin: 0 0 .7rem 0;
-            line-height: 1.55;}}
-    .doc-fondo {{background: #fff; color: #111; border-radius: 10px; padding: 24px 32px;}}
-    [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {{display: none;}}
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+st.set_page_config(page_title=TITULO_APP, layout="wide")
 
 
 # ----------------------------------------------------------------------------
@@ -54,7 +29,7 @@ def normalizar(texto: str) -> str:
 
 
 def encabezado(titulo: str):
-    st.markdown(f'<div class="encabezado">{html.escape(titulo)}</div>', unsafe_allow_html=True)
+    st.header(titulo, divider="red")
 
 
 def existe(ruta: str) -> bool:
@@ -142,7 +117,7 @@ def word_a_html(ruta: str) -> str:
                         continue
                     previa = c._tc
                     tag = "th" if r == 0 else "td"
-                    celdas.append(f"<{tag} style='border:1px solid #ccc;padding:4px 8px'>"
+                    celdas.append(f"<{tag} style='border:1px solid gray;padding:4px 8px'>"
                                   f"{html.escape(c.text.strip())}</{tag}>")
                 filas.append("<tr>" + "".join(celdas) + "</tr>")
             bloques.append("<table style='border-collapse:collapse;margin-bottom:12px'>"
@@ -161,8 +136,7 @@ def mostrar_word(nombre: str):
             mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         )
     try:
-        st.markdown(f'<div class="doc-fondo doc">{word_a_html(ruta)}</div>',
-                    unsafe_allow_html=True)
+        st.markdown(word_a_html(ruta), unsafe_allow_html=True)
     except Exception as e:  # noqa: BLE001
         st.error(f"No se pudo mostrar el documento: {e}")
 
@@ -171,18 +145,26 @@ def mostrar_word(nombre: str):
 # Secciones
 # ----------------------------------------------------------------------------
 def seccion_portada():
-    st.markdown(f'<div class="portada">{TITULO_APP}</div>', unsafe_allow_html=True)
+    st.markdown(f"<h1 style='text-align:center'>{TITULO_APP}</h1>", unsafe_allow_html=True)
     _, centro, _ = st.columns([1, 1, 1])
     with centro:
         mostrar_imagen(os.path.join(IMG, "portada.png"), width="stretch")
     st.caption("Elige una sección en el menú de arriba o usa el buscador.")
+    st.write("")
+    cols = st.columns(len(C.LINKS_INICIO))
+    for col, (texto, url) in zip(cols, C.LINKS_INICIO):
+        with col:
+            if url:
+                st.link_button(texto, url, width="stretch")
+            else:
+                st.button(f"{texto} (enlace pendiente)", key=f"link_{texto}",
+                          disabled=True, width="stretch")
 
 
 def seccion_concepto():
     encabezado("¿Qué es la IA?")
     st.subheader("¿Qué es la Inteligencia Artificial?")
-    st.markdown(f'<div class="texto">{html.escape(C.TEXTO_DEFINICION_IA)}</div>',
-                unsafe_allow_html=True)
+    st.write(C.TEXTO_DEFINICION_IA)
     st.write("")
     cols = st.columns(len(C.IMAGENES_BANNER))
     for col, (archivo, _ancho) in zip(cols, C.IMAGENES_BANNER):
@@ -217,24 +199,20 @@ def seccion_herramientas():
                 st.image(ruta, width=64)
         with col_texto:
             enlace = url.replace("https://", "").rstrip("/")
-            st.markdown(
-                f'<div class="tarjeta"><h4>{html.escape(nombre)}</h4>'
-                f'<div class="texto">{html.escape(definicion)}</div>'
-                f'<a href="{url}" target="_blank">🌐 {enlace}</a></div>',
-                unsafe_allow_html=True,
-            )
+            with st.container(border=True):
+                st.subheader(nombre)
+                st.write(definicion)
+                st.markdown(f"🌐 [{enlace}]({url})")
 
 
 def seccion_disciplinas():
     encabezado("Disciplinas que formaron las bases")
-    st.markdown(f'<div class="texto">{html.escape(C.INTRO)}</div>', unsafe_allow_html=True)
+    st.write(C.INTRO)
     st.write("")
     for titulo, cuerpo in C.DISCIPLINAS:
-        st.markdown(
-            f'<div class="tarjeta"><h4>{html.escape(titulo)}</h4>'
-            f'<div class="texto">{html.escape(cuerpo)}</div></div>',
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            st.subheader(titulo)
+            st.write(cuerpo)
 
 
 def seccion_esquema():
@@ -256,11 +234,9 @@ def seccion_glosario():
     with der:
         termino = st.session_state["sub_termino"]
         idx = terminos.index(termino) + 1
-        st.markdown(
-            f'<div class="tarjeta"><h3>{idx}. {html.escape(termino)}</h3>'
-            f'<div class="texto">{html.escape(C.TERMINOS[termino])}</div></div>',
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            st.subheader(f"{idx}. {termino}")
+            st.write(C.TERMINOS[termino])
 
 
 def seccion_ensayo():
@@ -278,6 +254,26 @@ def seccion_clasif_busqueda():
     mostrar_pdf("ClasificacionBusquedaAlgoritmo.pdf")
 
 
+def seccion_alg_busqueda():
+    encabezado("Algoritmos De Búsqueda Ciega, Heurística y Algoritmos Evolutivos")
+    mostrar_pdf("Subproducto2_Unidad2.pdf")
+
+
+def seccion_aprendizaje():
+    encabezado("Aprendizaje Automático")
+    mostrar_pdf("Subproducto1_Unidad3.pdf")
+
+
+def seccion_supervisado():
+    encabezado("Aprendizaje Automático Supervisado")
+    mostrar_pdf("Subproducto2_Unidad3.pdf")
+
+
+def seccion_no_supervisado():
+    encabezado("Aprendizaje Automático No Supervisado")
+    mostrar_pdf("Subproducto3_Unidad3.pdf")
+
+
 # (clave, título, función, nombre de la clave de sub-opción o None, lista de sub-opciones)
 SECCIONES = [
     ("portada", "🏠 Inicio", seccion_portada, None, []),
@@ -287,6 +283,10 @@ SECCIONES = [
     ("herramientas", "Herramienta que utilizo", seccion_herramientas, None, []),
     ("disciplinas", "Disciplinas que formaron las bases", seccion_disciplinas, None, []),
     ("esquema", "Esquema de Sistema Inteligente", seccion_esquema, None, []),
+    ("alg_busqueda", "Algoritmos De Búsqueda Ciega, Heurística y Algoritmos Evolutivos", seccion_alg_busqueda, None, []),
+    ("aprendizaje", "Aprendizaje Automático", seccion_aprendizaje, None, []),
+    ("supervisado", "Aprendizaje Automático Supervisado", seccion_supervisado, None, []),
+    ("no_supervisado", "Aprendizaje Automático No Supervisado", seccion_no_supervisado, None, []),
     ("glosario", "Glosario", seccion_glosario, "sub_termino", list(C.TERMINOS)),
     ("ensayo", "Ensayo", seccion_ensayo, None, []),
     ("busquedas", "Búsquedas de algoritmo", seccion_busquedas, None, []),
@@ -296,46 +296,44 @@ TITULOS = [s[1] for s in SECCIONES]
 
 
 # ----------------------------------------------------------------------------
-# Navegación: barra superior (botón de inicio + buscador desplegable)
+# Navegación y buscador (barra superior)
 # ----------------------------------------------------------------------------
-PLACEHOLDER = "Buscar o elegir una sección..."
-
+INICIO = TITULOS[0]
 if "seccion" not in st.session_state:
-    st.session_state["seccion"] = TITULOS[0]
+    st.session_state["seccion"] = INICIO
 
-# Opciones del desplegable: primero las secciones, luego sus sub-opciones
+# Opciones del buscador: cada sección y cada sub-opción (tipos de IA, términos del glosario)
 OPCIONES = {}
 for _clave, _titulo, _f, _clave_sub, _subs in SECCIONES[1:]:
     OPCIONES[_titulo] = (_titulo, None, None)
-for _clave, _titulo, _f, _clave_sub, _subs in SECCIONES:
     for _s in _subs:
-        OPCIONES[f"{_s}   ·   {_titulo}"] = (_titulo, _clave_sub, _s)
+        OPCIONES[f"{_s} · {_titulo}"] = (_titulo, _clave_sub, _s)
 
 
 def ir_inicio():
-    st.session_state["seccion"] = TITULOS[0]
-    st.session_state["menu_top"] = None
+    st.session_state["seccion"] = INICIO
+    st.session_state["nav"] = None
 
 
-def al_elegir():
-    eleccion = st.session_state.get("menu_top")
-    if eleccion in OPCIONES:
-        titulo, clave_sub, sub = OPCIONES[eleccion]
+def ir_a_opcion():
+    elegido = st.session_state.get("nav")
+    if elegido in OPCIONES:
+        titulo, clave_sub, sub = OPCIONES[elegido]
         st.session_state["seccion"] = titulo
-        if clave_sub:
+        if clave_sub and sub:
             st.session_state[clave_sub] = sub
-    st.session_state["menu_top"] = None   # vuelve a mostrar el placeholder
+    st.session_state["nav"] = None
 
 
 with st.container(border=True):
-    c_inicio, c_buscar = st.columns([1, 9], vertical_alignment="center")
+    c_inicio, c_buscar = st.columns([1, 8], vertical_alignment="center")
     with c_inicio:
-        st.button("🏠", on_click=ir_inicio, help="Inicio", width="stretch")
+        st.button("🏠", key="btn_inicio", on_click=ir_inicio, width="stretch",
+                  help="Ir al inicio")
     with c_buscar:
-        st.selectbox(
-            "Buscar", list(OPCIONES), index=None, key="menu_top", on_change=al_elegir,
-            placeholder=PLACEHOLDER, label_visibility="collapsed",
-        )
+        st.selectbox("Sección", list(OPCIONES), index=None, key="nav",
+                     placeholder="Buscar o elegir una sección...",
+                     label_visibility="collapsed", on_change=ir_a_opcion)
 
 # ----------------------------------------------------------------------------
 # Contenido
