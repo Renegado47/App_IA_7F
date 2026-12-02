@@ -284,13 +284,14 @@ SECCIONES = [
     ("disciplinas", "Disciplinas que formaron las bases", seccion_disciplinas, None, []),
     ("esquema", "Esquema de Sistema Inteligente", seccion_esquema, None, []),
     ("alg_busqueda", "Algoritmos De Búsqueda Ciega, Heurística y Algoritmos Evolutivos", seccion_alg_busqueda, None, []),
+    ("ensayo", "Ensayo", seccion_ensayo, None, []),
+    ("busquedas", "Búsquedas de algoritmo", seccion_busquedas, None, []),
+    ("clasif_busqueda", "Clasificación de búsqueda de algoritmo", seccion_clasif_busqueda, None, []),
     ("aprendizaje", "Aprendizaje Automático", seccion_aprendizaje, None, []),
     ("supervisado", "Aprendizaje Automático Supervisado", seccion_supervisado, None, []),
     ("no_supervisado", "Aprendizaje Automático No Supervisado", seccion_no_supervisado, None, []),
     ("glosario", "Glosario", seccion_glosario, "sub_termino", list(C.TERMINOS)),
-    ("ensayo", "Ensayo", seccion_ensayo, None, []),
-    ("busquedas", "Búsquedas de algoritmo", seccion_busquedas, None, []),
-    ("clasif_busqueda", "Clasificación de búsqueda de algoritmo", seccion_clasif_busqueda, None, []),
+
 ]
 TITULOS = [s[1] for s in SECCIONES]
 
