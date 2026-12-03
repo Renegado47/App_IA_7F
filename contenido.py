@@ -158,18 +158,13 @@ HERRAMIENTAS = [('Gemini',
 # Enlaces de la página de inicio. Si la URL está vacía, el botón aparece
 # deshabilitado ("pendiente"). Para agregar otro enlace, añade una tupla más.
 LINKS_INICIO = [
-    ('Producto 1', 'seccion:Producto'),       # abre la sección Producto (video)
+    ('Producto 1', 'seccion:producto'),       # abre la sección Producto (video)
     ('Producto 2 y 3', ''),                 # TODO: pegar aquí el enlace
     ('Teachable Machine', 'https://teachablemachine.withgoogle.com/'),
 ]
 
-
-# Sección "Producto": descripción y video.
-# VIDEO_PRODUCTO acepta un enlace (p. ej. YouTube) o el nombre de un archivo
-# dentro del repositorio. Si lo dejas vacío, la app busca solo documentos/producto.mp4
-# (o .webm / .mov); si no hay ninguno, muestra "próximamente".
 DESCRIPCION_PRODUCTO = (
     "Proyecto de reconocimiento de imágenes hecho en Scratch con Machine Learning for Kids. "
     "A continuación se muestra un video de cómo funciona."
 )
-VIDEO_PRODUCTO = ''
+VIDEO_PRODUCTO = 'documentos/producto.mp4'
