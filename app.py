@@ -154,7 +154,10 @@ def seccion_portada():
     cols = st.columns(len(C.LINKS_INICIO))
     for col, (texto, url) in zip(cols, C.LINKS_INICIO):
         with col:
-            if url:
+            if url.startswith("seccion:"):
+                st.button(texto, key=f"link_{texto}", width="stretch",
+                          on_click=lambda t=url[len("seccion:"):]: st.session_state.update(seccion=t))
+            elif url:
                 st.link_button(texto, url, width="stretch")
             else:
                 st.button(f"{texto} (enlace pendiente)", key=f"link_{texto}",
@@ -254,6 +257,27 @@ def seccion_clasif_busqueda():
     mostrar_pdf("ClasificacionBusquedaAlgoritmo.pdf")
 
 
+def seccion_producto():
+    encabezado("Producto")
+    st.write(C.DESCRIPCION_PRODUCTO)
+    video = C.VIDEO_PRODUCTO
+    if not video:  # buscar documentos/producto.mp4 | .webm | .mov
+        for ext in ("mp4", "webm", "mov"):
+            if os.path.exists(os.path.join(BASE_DIR, DOC, f"producto.{ext}")):
+                video = f"{DOC}/producto.{ext}"
+                break
+    if not video:
+        st.info("El video del producto se agregará próximamente.")
+    elif video.startswith("http"):
+        st.video(video)
+    else:
+        ruta = os.path.join(BASE_DIR, video)
+        if os.path.exists(ruta):
+            st.video(ruta)
+        else:
+            st.warning(f"No se encontró el video: {video}")
+
+
 def seccion_alg_busqueda():
     encabezado("Algoritmos De Búsqueda Ciega, Heurística y Algoritmos Evolutivos")
     mostrar_pdf("Subproducto2_Unidad2.pdf")
@@ -283,15 +307,15 @@ SECCIONES = [
     ("herramientas", "Herramienta que utilizo", seccion_herramientas, None, []),
     ("disciplinas", "Disciplinas que formaron las bases", seccion_disciplinas, None, []),
     ("esquema", "Esquema de Sistema Inteligente", seccion_esquema, None, []),
+    ("producto", "Producto", seccion_producto, None, []),
     ("alg_busqueda", "Algoritmos De Búsqueda Ciega, Heurística y Algoritmos Evolutivos", seccion_alg_busqueda, None, []),
-    ("ensayo", "Ensayo", seccion_ensayo, None, []),
-    ("busquedas", "Búsquedas de algoritmo", seccion_busquedas, None, []),
-    ("clasif_busqueda", "Clasificación de búsqueda de algoritmo", seccion_clasif_busqueda, None, []),
     ("aprendizaje", "Aprendizaje Automático", seccion_aprendizaje, None, []),
     ("supervisado", "Aprendizaje Automático Supervisado", seccion_supervisado, None, []),
     ("no_supervisado", "Aprendizaje Automático No Supervisado", seccion_no_supervisado, None, []),
     ("glosario", "Glosario", seccion_glosario, "sub_termino", list(C.TERMINOS)),
-
+    ("ensayo", "Ensayo", seccion_ensayo, None, []),
+    ("busquedas", "Búsquedas de algoritmo", seccion_busquedas, None, []),
+    ("clasif_busqueda", "Clasificación de búsqueda de algoritmo", seccion_clasif_busqueda, None, []),
 ]
 TITULOS = [s[1] for s in SECCIONES]
 
