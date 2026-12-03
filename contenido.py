@@ -155,12 +155,10 @@ HERRAMIENTAS = [('Gemini',
   'deepseek.png')]
 
 
-# Enlaces de la página de inicio. Si la URL está vacía, el botón aparece
-# deshabilitado ("pendiente"). Para agregar otro enlace, añade una tupla más.
 LINKS_INICIO = [
-    ('Producto 1', 'seccion:producto'),       # abre la sección Producto (video)
-    ('Producto 2 y 3', ''),                 # TODO: pegar aquí el enlace
-    ('Teachable Machine', 'https://teachablemachine.withgoogle.com/'),
+    ('Producto 1', 'seccion:producto'),  
+    ('Producto 2 y 3', 'https://clasificacionalgoritmo-gce3k2ulupouwr9zrpy8fb.streamlit.app/'),           
+    ('Teachable Machine', 'https://teachablemachine.withgoogle.com/models/Fop4bxkTz/'),
 ]
 
 DESCRIPCION_PRODUCTO = (
