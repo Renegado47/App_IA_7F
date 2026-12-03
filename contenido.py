@@ -156,7 +156,7 @@ HERRAMIENTAS = [('Gemini',
 
 
 LINKS_INICIO = [
-    ('Producto 1', 'seccion:producto'),  
+    ('Producto 1', 'seccion:Producto'),  
     ('Producto 2 y 3', 'https://clasificacionalgoritmo-gce3k2ulupouwr9zrpy8fb.streamlit.app/'),           
     ('Teachable Machine', 'https://teachablemachine.withgoogle.com/models/Fop4bxkTz/'),
 ]
