@@ -156,8 +156,7 @@ HERRAMIENTAS = [('Gemini',
 
 
 
-LINKS_INICIO = [
-    ('Producto 1', ''),                       # TODO: pegar aquí el enlace del proyecto en Scratch
+LINKS_INICIO = [                 
     ('Producto 2 y 3', 'https://clasificacionalgoritmo-gce3k2ulupouwr9zrpy8fb.streamlit.app/'),                 # TODO: pegar aquí el enlace
-    ('Teachable Machine', 'https://teachablemachine.withgoogle.com/models/Pz2_wT7dv/'),
+    ('Teachable Machine', 'https://teachablemachine.withgoogle.com/models/Fop4bxkTz/'),
 ]
